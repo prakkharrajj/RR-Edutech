@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RatiRamya Edutech Pvt Ltd – Your Future Starts Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1a2e;
+    --gold: #e6a817;
+    --gold-light: #f5c842;
+    --cream: #fdf8ef;
+    --orange: #e05c1a;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light-gray: #f3f4f6;
+    --green: #16a34a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ===== LOGIN OVERLAY ===== */
+  #login-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3558 60%, #0b2240 100%);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+
+  .login-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+
+  .login-box {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%; max-width: 460px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    position: relative; z-index: 1;
+    animation: slideUp 0.6s cubic-bezier(.22,.68,0,1.2) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+  }
+
+  .login-logo .icon {
+    width: 52px; height: 52px; background: linear-gradient(135deg, var(--gold), var(--orange));
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+
+  .login-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; line-height: 1.2; color: var(--navy);
+  }
+
+  .login-logo h1 span { color: var(--gold); }
+
+  .login-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; margin-bottom: 6px; color: var(--navy);
+  }
+
+  .login-box p.sub { color: var(--gray); font-size: 14px; margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--navy); margin-bottom: 6px; letter-spacing: 0.3px;
+  }
+
+  .form-group input {
+    width: 100%; padding: 13px 16px;
+    border: 2px solid #e5e7eb; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    color: var(--navy); background: var(--light-gray);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus {
+    border-color: var(--gold); background: var(--white);
+    box-shadow: 0 0 0 4px rgba(230,168,23,0.12);
+  }
+
+  .login-btn {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+    color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 600; border: none; border-radius: 12px;
+    cursor: pointer; margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(224,92,26,0.35);
+  }
+
+  .login-footer {
+    text-align: center; margin-top: 18px;
+    font-size: 12px; color: var(--gray);
+  }
+
+  /* ===== MAIN SITE ===== */
+  #main-site { display: none; }
+
+  /* NAVBAR */
+  nav {
+    background: var(--navy);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    min-height: 70px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo .icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .nav-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; color: var(--white); line-height: 1.2;
+  }
+
+  .nav-logo h1 span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .book-call-btn {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--white) !important; padding: 10px 22px;
+    border-radius: 8px; font-weight: 600 !important;
+    font-size: 14px; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+    text-decoration: none; display: inline-block;
+  }
+
+  .book-call-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230,168,23,0.4) !important;
+    color: var(--white) !important;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3558 60%, #0d2540 100%);
+    padding: 90px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(230,168,23,0.15); border: 1px solid rgba(230,168,23,0.3);
+    color: var(--gold-light); padding: 7px 16px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; margin-bottom: 24px;
+    letter-spacing: 0.4px;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 62px);
+    color: var(--white); line-height: 1.1; margin-bottom: 20px;
+  }
+
+  .hero h2 em { color: var(--gold); font-style: normal; }
+
+  .hero p {
+    color: rgba(255,255,255,0.75); font-size: 17px;
+    line-height: 1.7; margin-bottom: 36px; max-width: 560px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--white); padding: 15px 32px; border-radius: 10px;
+    font-weight: 700; font-size: 15px; cursor: pointer; border: none;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(224,92,26,0.4);
+  }
+
+  .btn-outline {
+    background: transparent; border: 2px solid rgba(255,255,255,0.35);
+    color: var(--white); padding: 13px 28px; border-radius: 10px;
+    font-weight: 600; font-size: 15px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold); background: rgba(230,168,23,0.1);
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--white); padding: 28px 5%;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900; color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--gold); }
+
+  .stat-label { font-size: 13px; color: var(--gray); font-weight: 500; margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 72px 5%; }
+
+  .section-tag {
+    display: inline-block; background: rgba(230,168,23,0.1);
+    color: var(--gold); font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px); color: var(--navy);
+    margin-bottom: 14px; line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--gray); font-size: 16px; line-height: 1.7;
+    max-width: 560px; margin-bottom: 48px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; margin-top: 0;
+  }
+
+  .service-card {
+    background: var(--cream); border-radius: 18px;
+    padding: 32px 28px; border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  .service-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 18px;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; margin-bottom: 10px; color: var(--navy);
+  }
+
+  .service-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+  /* SCHEMES */
+  .schemes { background: var(--cream); }
+
+  .schemes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .scheme-card {
+    background: var(--white); border-radius: 16px;
+    padding: 28px 24px; border: 2px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .scheme-card:hover {
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(230,168,23,0.12);
+  }
+
+  .scheme-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+  }
+
+  .scheme-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .scheme-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); }
+
+  .scheme-card p { font-size: 13.5px; color: var(--gray); line-height: 1.6; margin-bottom: 14px; }
+
+  .scheme-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+  }
+
+  /* WHY US */
+  .why-us { background: var(--navy); color: var(--white); }
+
+  .why-us .section-title { color: var(--white); }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px 24px;
+    transition: background 0.2s;
+  }
+
+  .why-card:hover { background: rgba(255,255,255,0.1); }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 900; color: var(--gold);
+    line-height: 1; margin-bottom: 10px;
+  }
+
+  .why-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* BOOK CALL */
+  .book-call-section {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+    padding: 72px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+
+  .book-call-section::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.06;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+
+  .book-call-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px); color: var(--white); margin-bottom: 14px;
+    position: relative;
+  }
+
+  .book-call-section p {
+    color: rgba(255,255,255,0.88); font-size: 16px;
+    margin-bottom: 36px; position: relative;
+  }
+
+  .book-call-form {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    position: relative; max-width: 600px; margin: 0 auto;
+  }
+
+  .book-call-form input {
+    flex: 1; min-width: 220px; padding: 14px 20px;
+    border-radius: 10px; border: none; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; outline: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .book-call-form button {
+    background: var(--navy); color: var(--white);
+    padding: 14px 30px; border-radius: 10px; border: none;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .book-call-form button:hover {
+    background: #1a3558; transform: translateY(-2px);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--white); }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: var(--cream); border-radius: 16px; padding: 28px 24px;
+    border-left: 4px solid var(--gold);
+  }
+
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 12px; }
+
+  .testi-card p { font-size: 14.5px; color: var(--navy); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .testi-author div span { display: block; }
+  .testi-author div span:first-child { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .testi-author div span:last-child { font-size: 12px; color: var(--gray); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 48px 5% 28px;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px; margin-bottom: 36px;
+  }
+
+  .footer-brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--white); margin-bottom: 10px;
+  }
+
+  .footer-brand h2 span { color: var(--gold); }
+
+  .footer-brand p { font-size: 13.5px; line-height: 1.7; max-width: 300px; }
+
+  .footer-col h4 {
+    color: var(--white); font-size: 14px; font-weight: 700;
+    margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 8px; }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 13.5px; transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px; display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+  }
+
+  .footer-bottom p { font-size: 12.5px; }
+
+  .footer-contact { font-size: 13px; }
+
+  /* MODAL */
+  #call-modal {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.6); align-items: center; justify-content: center;
+  }
+
+  #call-modal.active { display: flex; }
+
+  .modal-box {
+    background: var(--white); border-radius: 20px; padding: 40px 36px;
+    width: 100%; max-width: 440px; position: relative;
+    animation: slideUp 0.4s ease both;
+  }
+
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    font-size: 24px; cursor: pointer; color: var(--gray); background: none; border: none;
+  }
+
+  .modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; margin-bottom: 6px; color: var(--navy);
+  }
+
+  .modal-box p.sub { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--green); color: var(--white); padding: 14px 28px;
+    border-radius: 12px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 9999;
+    transition: transform 0.4s cubic-bezier(.22,.68,0,1.2);
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 30px; }
+    .login-box { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= LOGIN PAGE ======= -->
+<div id="login-overlay">
+  <div class="login-bg-pattern"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="icon">🎓</div>
+      <h1>RatiRamya<br><span>Edutech Pvt Ltd</span></h1>
+    </div>
+    <h2>Welcome Back</h2>
+    <p class="sub">Sign in to access your counseling dashboard</p>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="login-name" placeholder="Enter your full name">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" id="login-mobile" placeholder="+91 XXXXX XXXXX">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="you@example.com">
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">Continue to Portal →</button>
+
+    <div class="login-footer">
+      By continuing, you agree to our Terms of Service &amp; Privacy Policy.<br>
+      Need help? Call us at <strong>+91 98765 43210</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MAIN WEBSITE ======= -->
+<div id="main-site">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="icon">🎓</div>
+      <h1>RatiRamya <span>Edutech</span><br><small style="font-size:11px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.5);font-weight:300;">Pvt Ltd</small></h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#schemes">Govt Schemes</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Success Stories</a></li>
+      <li><a href="#" class="book-call-btn" onclick="openModal()">📞 Book a Free Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🏆 Bihar's Trusted Education Consultancy</div>
+      <h2>Shape Your Future with<br><em>Expert College Guidance</em></h2>
+      <p>We have successfully placed <strong style="color:var(--gold)">200+ students</strong> into top colleges across India. From admission counseling to government scholarship schemes — we guide you every step of the way.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="openModal()">📞 Book a Free Consultation</a>
+        <a href="#services" class="btn-outline">Explore Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Students Placed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Partner Colleges</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5<span>+</span></div>
+      <div class="stat-label">Govt Schemes Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Student Satisfaction</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">Complete College Admission Support</h2>
+    <p class="section-sub">From choosing the right college to securing scholarships, we handle everything for your academic future.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>College Selection</h3>
+        <p>Personalized college recommendations based on your stream, marks, budget, and career goals. We match you with the best fit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Admission Guidance</h3>
+        <p>Complete support for application forms, document verification, counseling rounds, and seat allotment — from start to finish.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <h3>Scholarship Assistance</h3>
+        <p>Expert help in applying for government scholarships, loan schemes, and financial aid to make education affordable.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>Career Counseling</h3>
+        <p>1-on-1 counseling sessions to identify the right career path, courses, and colleges aligned to your passion and potential.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <h3>Document Preparation</h3>
+        <p>Assistance with preparing and verifying all required documents including certificates, income proofs, and residence documents.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏛️</div>
+        <h3>Govt. Scheme Enrollment</h3>
+        <p>We help you apply for Bihar Student Credit Card, Guruji Credit Card, Mukhyamantri schemes and other state & central programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVT SCHEMES -->
+  <section class="schemes" id="schemes">
+    <div class="section-tag">Government Schemes</div>
+    <h2 class="section-title">Financial Aid for Every Student</h2>
+    <p class="section-sub">We are experts in Bihar and national government scholarship and loan schemes. Don't let finances stop your education.</p>
+    <div class="schemes-grid">
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">📚</div>
+          <h3>Bihar Student Credit Card (BSCC)</h3>
+        </div>
+        <p>Education loan up to ₹4 Lakhs for students pursuing higher education after Class 12. 0% interest for female, disabled &amp; transgender students.</p>
+        <span class="scheme-badge" style="background:#fef3c7;color:#92400e;">Up to ₹4 Lakhs</span>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#bbf7d0,#22c55e)">🧑‍🏫</div>
+          <h3>Guruji Credit Card Scheme</h3>
+        </div>
+        <p>Financial support for meritorious students to pursue higher and professional education. Covers tuition fees, hostel, books, and more.</p>
+        <span class="scheme-badge" style="background:#dcfce7;color:#166534;">State Scheme</span>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#bfdbfe,#3b82f6)">🏆</div>
+          <h3>Mukhyamantri Kanya Utthan Yojana</h3>
+        </div>
+        <p>Special incentive scheme for girl students to promote higher education. Covers graduation and post-graduation levels.</p>
+        <span class="scheme-badge" style="background:#dbeafe;color:#1e40af;">Girls Only</span>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#fecaca,#ef4444)">🇮🇳</div>
+          <h3>National Scholarship Portal (NSP)</h3>
+        </div>
+        <p>Central government scholarships for SC/ST/OBC and minority students. Covers pre-matric, post-matric, and merit scholarships.</p>
+        <span class="scheme-badge" style="background:#fee2e2;color:#991b1b;">Central Scheme</span>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#e9d5ff,#a855f7)">🌟</div>
+          <h3>PM Vidya Lakshmi Scheme</h3>
+        </div>
+        <p>Single-window for education loan applications. Students can apply to multiple banks and scholarships through one unified portal.</p>
+        <span class="scheme-badge" style="background:#f3e8ff;color:#6b21a8;">Loan Scheme</span>
+      </div>
+      <div class="scheme-card">
+        <div class="scheme-header">
+          <div class="scheme-icon" style="background:linear-gradient(135deg,#fed7aa,#f97316)">🎓</div>
+          <h3>Mukhyamantri SC/ST Civil Seva Yojana</h3>
+        </div>
+        <p>Free coaching and financial assistance for SC/ST students aspiring for UPSC, BPSC and other competitive examinations.</p>
+        <span class="scheme-badge" style="background:#ffedd5;color:#9a3412;">SC/ST Students</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us" id="why">
+    <div class="section-tag" style="background:rgba(230,168,23,0.15);color:var(--gold-light)">Why Choose Us</div>
+    <h2 class="section-title">Bihar's Most Trusted Student Consultancy</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.65)">We combine deep local knowledge with nationwide connections to give your child the best start.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">200+</div>
+        <h3>Successful Placements</h3>
+        <p>Over 200 students placed in top engineering, medical, management, and law colleges across India.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">100%</div>
+        <h3>Free Initial Consultation</h3>
+        <p>Your first counseling session is completely free. We believe every student deserves access to good guidance.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">5+</div>
+        <h3>Govt. Schemes Expertise</h3>
+        <p>Deep expertise in Bihar and Central government scholarship and loan schemes to fund your education.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">24/7</div>
+        <h3>Support & Guidance</h3>
+        <p>Our counselors are available on WhatsApp and phone to help you at any stage of the admission process.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK CALL -->
+  <section class="book-call-section" id="contact">
+    <h2>📞 Book Your Free Consultation Call</h2>
+    <p>Talk to our expert counselors today. It's 100% free and it could change your life.</p>
+    <div class="book-call-form">
+      <input type="tel" id="call-phone" placeholder="Enter your mobile number">
+      <button onclick="bookCallQuick()">Book Free Call</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-tag">Success Stories</div>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Real stories from real students we've helped achieve their college dreams.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ratiramya Edutech helped me get admission in a top engineering college in Pune. They also helped me apply for Bihar Student Credit Card — saved my family from a huge financial burden!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><span>Rahul Kumar</span><span>B.Tech, Pune – Batch 2023</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"I had no idea about government schemes. The team at Ratiramya guided me through the entire BSCC process and I got ₹4 Lakhs for my MBA. Best decision ever!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div><span>Priya Sharma</span><span>MBA, Patna – Batch 2024</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"The counselors are so experienced and patient. They understood my situation, suggested the right college, and made sure all my documents were perfect. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><span>Amit Verma</span><span>BCA, Delhi – Batch 2024</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>Ratiramya <span>Edutech</span> Pvt Ltd</h2>
+        <p>Bihar's trusted education consultancy helping students secure admissions and scholarships since our founding. Your future is our mission.</p>
+        <br>
+        <p>📍 Kankarbagh ,Patna, Bihar, India</p>
+        <p>📞 +91 9135119961 </p>
+        <p>✉️ ramyaedutechh@gmail.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#schemes">Govt Schemes</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#testimonials">Success Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Govt. Schemes</h4>
+        <ul>
+          <li><a href="#">Bihar Student Credit Card</a></li>
+          <li><a href="#">Guruji Credit Card</a></li>
+          <li><a href="#">Mukhyamantri Kanya Yojana</a></li>
+          <li><a href="#">National Scholarship Portal</a></li>
+          <li><a href="#">PM Vidya Lakshmi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ratiramya Edutech Pvt Ltd. All Rights Reserved.</p>
+      <p class="footer-contact">Made with ❤️ in Bihar, India</p>
+    </div>
+  </footer>
+
+</div><!-- /main-site -->
+
+<!-- BOOK CALL MODAL -->
+<div id="call-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>📞 Book a Free Call</h3>
+    <p class="sub">Our expert counselors will call you within 24 hours.</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="m-name" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" id="m-phone" placeholder="+91 XXXXX XXXXX">
+    </div>
+    <div class="form-group">
+      <label>What do you need help with?</label>
+      <input type="text" id="m-query" placeholder="e.g. Engineering admission, BSCC scheme...">
+    </div>
+    <button class="login-btn" onclick="submitBooking()">Confirm Booking ✓</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Booking confirmed! We'll call you soon.</div>
+
+<script>
+  function doLogin() {
+    const name = document.getElementById('login-name').value.trim();
+    const mobile = document.getElementById('login-mobile').value.trim();
+    const email = document.getElementById('login-email').value.trim();
+    if (!name || !mobile || !email) {
+      alert('Please fill in all fields to continue.');
+      return;
+    }
+    document.getElementById('login-overlay').style.opacity = '0';
+    document.getElementById('login-overlay').style.transition = 'opacity 0.5s';
+    setTimeout(() => {
+      document.getElementById('login-overlay').style.display = 'none';
+      document.getElementById('main-site').style.display = 'block';
+      document.getElementById('main-site').style.animation = 'fadeIn 0.5s ease';
+    }, 500);
+  }
+
+  function openModal() {
+    document.getElementById('call-modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('call-modal').classList.remove('active');
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('m-name').value.trim();
+    const phone = document.getElementById('m-phone').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    closeModal();
+    showToast('✅ Booking confirmed! We\'ll call you soon, ' + name + '!');
+  }
+
+  function bookCallQuick() {
+    const phone = document.getElementById('call-phone').value.trim();
+    if (!phone) { alert('Please enter your mobile number.'); return; }
+    showToast('✅ Thanks! We\'ll call you at ' + phone + ' shortly.');
+    document.getElementById('call-phone').value = '';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // Allow Enter key on login
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && document.getElementById('login-overlay').style.display !== 'none') {
+      doLogin();
+    }
+  });
+
+  // Close modal on outside click
+  document.getElementById('call-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+const supabase = window.supabase.createClient(
+  "https://qbpuxmrdfamczbmfltgl.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+);
+
+// 🔹 SAVE DATA
+async function saveComment() {
+  let name = document.getElementById("name").value;
+  let msg = document.getElementById("msg").value;
+
+  if (!name || !msg) {
+    alert("Fill all fields");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("comments")
+    .insert([{ name, msg }]);
+
+  if (error) {
+    alert("Error: " + error.message);
+  } else {
+    alert("Saved ✅");
+    loadComments();
+  }
+}
+
+// 🔹 LOAD DATA
+async function loadComments() {
+  let table = document.getElementById("table");
+  table.innerHTML = "";
+
+  const { data, error } = await supabase
+    .from("comments")
+    .select("*");
+
+  if (data) {
+    data.forEach(d => {
+      table.innerHTML += `<tr><td>${d.name}</td><td>${d.msg}</td></tr>`;
+    });
+  }
+}
+
+// 🔹 ADMIN PANEL
+function toggleAdmin() {
+  let a = document.getElementById("admin");
+  a.style.display = a.style.display === "none" ? "block" : "none";
+  loadComments();
+}
+</script>
+</body>
+</html>
